@@ -1,0 +1,22 @@
+{
+  "name": "omnicloud-saas-backend",
+  "version": "1.0.0",
+  "description": "Multi-Tenant SaaS Project Management Platform REST API Backend",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch=src src/server.js",
+    "db:migrate": "node src/db/migratePostgres.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.9",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "ws": "^8.22.1"
+  }
+}

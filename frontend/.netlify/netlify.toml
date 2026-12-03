@@ -1,0 +1,67 @@
+redirectsOrigin = "config"
+plugins = []
+functionsDirectory = "C:\\Users\\kouli\\OneDrive\\Desktop\\main project\\frontend\\functions"
+functionsDirectoryOrigin = "config-v1"
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "C:\\Users\\kouli\\OneDrive\\Desktop\\main project\\frontend\\dist"
+publishOrigin = "config"
+commandOrigin = "ui"
+command = "npm run build"
+functions = "C:\\Users\\kouli\\OneDrive\\Desktop\\main project\\frontend\\functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
+
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+X-XSS-Protection = "1; mode=block"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+Cross-Origin-Opener-Policy = "same-origin"
+Cross-Origin-Embedder-Policy = "credentialless"
+Cross-Origin-Resource-Policy = "same-origin"
+
+[[redirects]]
+from = "/api/sync"
+to = "/.netlify/functions/sync"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]

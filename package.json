@@ -1,0 +1,17 @@
+{
+  "name": "multi-tenant-saas-pm-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Multi-Tenant SaaS Project Management Platform with Separated Frontend and Backend",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend start"
+  }
+}

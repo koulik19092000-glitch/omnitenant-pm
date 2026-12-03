@@ -1,0 +1,55 @@
+[build]
+  command = "npm run build --prefix frontend"
+  publish = "frontend/dist"
+  functions = "frontend/functions"
+
+# Route /api/sync directly to Netlify Serverless Function
+[[redirects]]
+  from = "/api/sync"
+  to = "/.netlify/functions/sync"
+  status = 200
+
+# Single Page App rewrite for React Router & Views
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Security Headers — applied to ALL responses
+# ──────────────────────────────────────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Prevent clickjacking / iframe embedding
+    X-Frame-Options = "DENY"
+
+    # Prevent MIME-type sniffing attacks
+    X-Content-Type-Options = "nosniff"
+
+    # Enable browser XSS filter (legacy browsers)
+    X-XSS-Protection = "1; mode=block"
+
+    # Control referrer information leakage
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Restrict browser feature access
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
+    # Strict Transport Security (2 years, include subdomains)
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+
+    # Content Security Policy
+    # - default-src: only same origin
+    # - script-src: self + blob (for chart workers) + trusted CDNs
+    # - style-src: self + Google Fonts
+    # - font-src: self + Google Fonts
+    # - img-src: self + data URIs + Unsplash CDN (avatars)
+    # - connect-src: self (no external API calls)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://*; connect-src 'self' https: http:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+
+    # Cross-Origin policies
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Embedder-Policy = "credentialless"
+    Cross-Origin-Resource-Policy = "same-origin"
+

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Security: CSP meta fallback (HTTP security headers configured in _headers) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://*; connect-src 'self' https: http: ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <!-- Favicon (indigo layered-stack SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniTenant PM — Multi-Tenant SaaS Project Management (PS-73-076)</title>
+    <meta name="description" content="Multi-Tenant SaaS Project Management Platform with organizational data isolation, RBAC, Kanban boards, Gantt timelines, team collaboration, and SuperAdmin monitoring." />
+    <!-- Open Graph -->
+    <meta property="og:title" content="OmniTenant PM — Multi-Tenant SaaS PM Tool" />
+    <meta property="og:description" content="Academic project PS-73-076: Multi-Tenant SaaS Project Management with RBAC, Kanban, Analytics & SuperAdmin." />
+    <meta property="og:type" content="website" />
+    <!-- Google Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#f8fafc] text-zinc-900 antialiased font-sans dark:bg-[#09090b] dark:text-zinc-100 selection:bg-indigo-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
